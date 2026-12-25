@@ -5,6 +5,12 @@ Steal a car, hit a ramp, outrun the police, bring a skyscraper down with rockets
 
 ![Gameplay](docs/demo.gif)
 
+## The point
+
+**The point is that it runs inside of Scratch.** Scratch is a block language for kids, with no 3D, no meshes and no game engine. This is a test of how far it can go.
+
+**It is one-shot prompt output from Claude Opus 5.6.** One prompt asked for this free-roam version, and the model wrote the code, art, sound, tests and this README. It built on a first 3D prototype from the same chat. No code was written by hand.
+
 ## Play
 
 **[Play it in the browser](https://turbowarp.org/?project_url=https://raw.githubusercontent.com/korentmaj/lipograd/main/Lipograd.sb3)** (TurboWarp, nothing to install)
