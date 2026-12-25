@@ -211,6 +211,10 @@ class Target:
                     argumentids=json.dumps(p['ids']), argumentnames=json.dumps(p['args']), argumentdefaults=json.dumps([''] * len(p['args'])), warp='true'))
                 s.blocks[pr]['shadow'] = True
                 h = s.new('procedures_definition', {'custom_block': [1, pr]})
-            s.blocks[h].update(topLevel=True, x=0, y=s.y); s.y += 400 + 60 * len(f.body)
+            s.blocks[h].update(topLevel=True, x=0, y=s.y); before = len(s.blocks)
             b = s.body(f.body)
             if b: s.blocks[h]['next'] = b; s.blocks[b]['parent'] = h
+            # leave room for the script: stacked blocks are 60-90 px tall, reporters sit inside them
+            tall = sum(('SUBSTACK' in x['inputs']) * 60 + 85 for x in list(s.blocks.values())[before:] if x['opcode'].split('_')[0] in ('data', 'control', 'procedures', 'pen', 'looks', 'motion', 'sound', 'event')
+                       and x['opcode'] not in ('data_itemoflist', 'data_lengthoflist') and not x['shadow'])
+            s.y += 300 + tall

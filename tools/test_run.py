@@ -19,8 +19,9 @@ class H(http.server.BaseHTTPRequestHandler):
     def do_GET(s):
         b = {'/s.js': NPM / 'node_modules/@turbowarp/scaffolding/dist/scaffolding-min.js', '/g.sb3': HERE / 'Lipograd.sb3'}.get(s.path)
         b = b.read_bytes() if b else PAGE.encode(); s.send_response(200); s.send_header('Content-Type', 'text/javascript' if s.path == '/s.js' else 'text/html'); s.end_headers(); s.wfile.write(b)
+class S(http.server.ThreadingHTTPServer): request_queue_size = 64  # 8 browsers connect at once
 def server():
-    v = http.server.ThreadingHTTPServer(('127.0.0.1', 0), H); threading.Thread(target=v.serve_forever, daemon=True).start(); return v.server_port
+    v = S(('127.0.0.1', 0), H); threading.Thread(target=v.serve_forever, daemon=True).start(); return v.server_port
 def run(name, fn, comp=True):
     with sync_playwright() as p:
         b = p.chromium.launch(headless=True, channel='chrome', args=['--mute-audio', '--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'])

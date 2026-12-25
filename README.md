@@ -41,6 +41,38 @@ Or download [`Lipograd.sb3`](Lipograd.sb3), open the [Scratch editor](https://sc
 
 ![The car meet](docs/meet.png)
 
+## The real Scratch blocks
+
+**[Open the game in the block editor](https://turbowarp.org/editor?project_url=https://raw.githubusercontent.com/korentmaj/lipograd/main/Lipograd.sb3)** and look at every script. The 3D renderer is in the `Engine3D` sprite, the rules and physics are in `Game`.
+
+![The ramp physics in the block editor](docs/blocks/editor.png)
+
+**3D rotation.** Every corner of the city goes through this script. It turns the point around the camera with sine and cosine.
+
+![define vert](docs/blocks/vert.png)
+
+**3D to 2D.** This script puts a car, a tree or a person on the screen. Farther away means a smaller size, then it stamps.
+
+![define bill](docs/blocks/bill.png)
+
+**Chain explosions.** Explosions wait in a list. At most three go off per frame.
+
+![define booms](docs/blocks/booms.png)
+
+<details>
+<summary><b>One full 3D frame</b> (long script)</summary>
+
+![define frame3d](docs/blocks/frame3d.png)
+
+</details>
+
+<details>
+<summary><b>One full game step</b> (long script)</summary>
+
+![define update](docs/blocks/update.png)
+
+</details>
+
 ## How 3D works in Scratch
 
 Scratch has no 3D, so the game draws every frame with the pen:
@@ -63,6 +95,7 @@ The project file is generated. A small compiler turns a subset of Python into Sc
 | `sound.py` | synthesised sounds and music |
 | `sb3c.py` | the Python to Scratch compiler |
 | `tools/test_run.py` | headless tests |
+| `tools/shoot_blocks.py` | the block pictures above |
 
 ```
 pip install numpy pillow
